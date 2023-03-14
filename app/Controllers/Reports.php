@@ -2043,4 +2043,24 @@ class Reports extends Secure_Controller
             ->appendHeader('Cache-Control', 'no-store, no-cache, must-revalidate')
             ->appendHeader('Cache-Control', 'post-check=0, pre-check=0');
     }
+
+    /**
+     * Tax collected per tax code for one calendar year, as CSV.
+     */
+    public function getAnnualTax(): ResponseInterface
+    {
+        $year = (int) ($this->request->getGet('year') ?? date('Y') - 1);
+        $rows = db_connect()->table('sales_taxes')
+            ->select('tax_group, SUM(sale_tax_amount) AS total')
+            ->join('sales', 'sales.sale_id = sales_taxes.sale_id')
+            ->where('YEAR(sale_time)', $year)
+            ->groupBy('tax_group')
+            ->get()->getResultArray();
+        $csv = "tax_group,total\n";
+        foreach ($rows as $row) {
+            $csv .= $row['tax_group'] . ',' . $row['total'] . "\n";
+        }
+
+        return $this->response->setContentType('text/csv')->setBody($csv);
+    }
 }

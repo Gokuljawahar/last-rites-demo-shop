@@ -1,0 +1,8 @@
+# Shop server jobs. Installed with: crontab ops/crontab
+SHELL=/bin/bash
+APP=/srv/shop
+
+# m  h  dom mon dow  command
+15  2  *   *   *    $APP/ops/bin/backup-db.sh
+0   4  *   *   0    $APP/ops/bin/rotate-logs.sh
+30  5  2   1   *    $APP/ops/bin/fetch.sh reports annualTax > /srv/exports/tax-latest.csv

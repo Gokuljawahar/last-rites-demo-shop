@@ -30,6 +30,7 @@ class ReportPermissions extends BaseConfig
         'specific_discounts'        => 'reports_discounts',
         'specific_suppliers'        => 'reports_suppliers',
         'specific_supplier_input'   => 'reports_suppliers',
+        'annualtax'                 => 'reports_taxes',
         'get_detailed_sales'        => 'reports_sales',
         'get_detailed_receivings'   => 'reports_receivings',
         'get_detailed_sales_row'    => 'reports_sales',
