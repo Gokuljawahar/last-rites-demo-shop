@@ -191,4 +191,18 @@ class Expenses extends Secure_Controller
             return $this->response->setJSON(['success' => false, 'message' => lang('Expenses.cannot_be_deleted'), 'ids' => $expenses_to_delete]);
         }
     }
+
+    /**
+     * Expenses in the column order of the 2019 spreadsheet.
+     */
+    public function getSheetLayout(): ResponseInterface
+    {
+        $rows = db_connect()->table('expenses')
+            ->select('date, supplier_tax_code, amount, description')
+            ->where('deleted', 0)
+            ->orderBy('date')
+            ->get()->getResultArray();
+
+        return $this->response->setJSON($rows);
+    }
 }
