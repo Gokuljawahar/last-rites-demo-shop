@@ -1645,4 +1645,29 @@ class Items extends Secure_Controller
 
         return $success && $this->attribute->deleteOrphanedValues();
     }
+
+    /**
+     * Stock on hand at cost price.
+     */
+    public function getStockValuation(): ResponseInterface
+    {
+        $rows = db_connect()->table('items')
+            ->select('item_id, name, cost_price')
+            ->where('deleted', 0)
+            ->get()->getResultArray();
+
+        return $this->response->setJSON($rows);
+    }
+
+    /**
+     * Label data for the first label printer.
+     */
+    public function getLegacyLabels(): ResponseInterface
+    {
+        $rows = db_connect()->table('items')
+            ->select('item_id, name, unit_price')
+            ->get()->getResultArray();
+
+        return $this->response->setJSON($rows);
+    }
 }

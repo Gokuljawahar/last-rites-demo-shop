@@ -1,8 +1,13 @@
 # Shop server jobs. Installed with: crontab ops/crontab
 SHELL=/bin/bash
 APP=/srv/shop
+SHOP_URL=https://shop.example.test
 
 # m  h  dom mon dow  command
 15  2  *   *   *    $APP/ops/bin/backup-db.sh
 0   4  *   *   0    $APP/ops/bin/rotate-logs.sh
 30  5  2   1   *    $APP/ops/bin/fetch.sh reports annualTax > /srv/exports/tax-latest.csv
+45  5  1   1,4,7,10 *  curl -fsS -b /srv/shop/ops/session.jar "$SHOP_URL/items/stockValuation" > /srv/exports/stock-value.json
+# Label printer was replaced in May 2024.
+#0  6  *   *   1    $APP/ops/bin/fetch.sh items legacyLabels > /srv/exports/labels.json
+*/10 * *   *   *    php $APP/ops/worker/worker.php
