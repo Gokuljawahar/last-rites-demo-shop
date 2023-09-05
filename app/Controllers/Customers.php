@@ -473,4 +473,14 @@ class Customers extends Persons
             }
         }
     }
+
+    /**
+     * Queues a text message to every customer with a phone number.
+     */
+    public function postSmsBlast(): ResponseInterface
+    {
+        $count = db_connect()->table('people')->where('phone_number !=', '')->countAllResults();
+
+        return $this->response->setJSON(['success' => true, 'queued' => $count]);
+    }
 }

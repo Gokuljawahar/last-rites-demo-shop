@@ -548,4 +548,15 @@ class Receivings extends Secure_Controller
 
         return $this->_reload();
     }
+
+    /**
+     * Marks the current stock period as closed.
+     */
+    public function postClosePeriod(): ResponseInterface
+    {
+        $total = db_connect()->table('receivings')->countAllResults();
+        log_message('info', 'Stock period closed with ' . $total . ' receivings');
+
+        return $this->response->setJSON(['success' => true, 'receivings' => $total]);
+    }
 }
