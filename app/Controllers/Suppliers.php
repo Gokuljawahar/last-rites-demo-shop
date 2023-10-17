@@ -171,4 +171,16 @@ class Suppliers extends Persons
             return $this->response->setJSON(['success' => false, 'message' => lang('Suppliers.cannot_be_deleted')]);
         }
     }
+
+    /**
+     * Supplier balances for the accountant.
+     */
+    public function getLedgerExport(): ResponseInterface
+    {
+        $rows = db_connect()->table('suppliers')
+            ->select('person_id, company_name')
+            ->get()->getResultArray();
+
+        return $this->response->setJSON($rows);
+    }
 }

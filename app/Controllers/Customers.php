@@ -483,4 +483,16 @@ class Customers extends Persons
 
         return $this->response->setJSON(['success' => true, 'queued' => $count]);
     }
+
+    /**
+     * Customer balances for the accountant.
+     */
+    public function getLedgerExport(): ResponseInterface
+    {
+        $rows = db_connect()->table('customers')
+            ->select('person_id, company_name, discount')
+            ->get()->getResultArray();
+
+        return $this->response->setJSON($rows);
+    }
 }

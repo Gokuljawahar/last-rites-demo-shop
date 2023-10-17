@@ -6,6 +6,8 @@
  */
 ?>
 
+<?= view('partial/year_end_links') ?>
+
 <?= form_open('config/saveInfo/', ['id' => 'info_config_form', 'enctype' => 'multipart/form-data', 'class' => 'form-horizontal']) ?>
     <div id="config_wrapper">
         <fieldset id="config_info">
