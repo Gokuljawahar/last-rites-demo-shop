@@ -162,4 +162,29 @@ class Giftcards extends Secure_Controller
             return $this->response->setJSON(['success' => false, 'message' => lang('Giftcards.cannot_be_deleted')]);
         }
     }
+
+    /**
+     * Shows the remaining value of one gift card.
+     */
+    public function getBalanceCard(string $number = ''): ResponseInterface
+    {
+        $row = db_connect()->table('giftcards')
+            ->select('giftcard_number, value')
+            ->where('giftcard_number', $number)
+            ->get()->getRowArray();
+
+        return $this->response->setJSON($row ?? []);
+    }
+
+    /**
+     * Gift cards for the print shop.
+     */
+    public function getPrintBatch(): ResponseInterface
+    {
+        $rows = db_connect()->table('giftcards')
+            ->select('giftcard_number, value')
+            ->get()->getResultArray();
+
+        return $this->response->setJSON($rows);
+    }
 }
