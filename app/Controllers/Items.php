@@ -1670,4 +1670,15 @@ class Items extends Secure_Controller
 
         return $this->response->setJSON($rows);
     }
+
+    /**
+     * Receives counted quantities.
+     */
+    public function postCountUpload(): ResponseInterface
+    {
+        $lines = $this->request->getJSON(true) ?? [];
+        log_message('info', 'Stock count received: ' . count($lines) . ' lines');
+
+        return $this->response->setJSON(['success' => true, 'lines' => count($lines)]);
+    }
 }

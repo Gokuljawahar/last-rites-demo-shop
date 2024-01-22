@@ -325,4 +325,14 @@ class Cashups extends Secure_Controller
             parse_decimals($this->request->getPost('closed_amount_check'))
         );
     }
+
+    /**
+     * Receives closing totals from a till.
+     */
+    public function postImportTill(): ResponseInterface
+    {
+        $totals = $this->request->getJSON(true) ?? [];
+
+        return $this->response->setJSON(['success' => true, 'tills' => count($totals)]);
+    }
 }
