@@ -335,4 +335,16 @@ class Cashups extends Secure_Controller
 
         return $this->response->setJSON(['success' => true, 'tills' => count($totals)]);
     }
+
+    /**
+     * Cash-up totals for the financial year.
+     */
+    public function getYearClose(): ResponseInterface
+    {
+        $rows = db_connect()->table('cash_up')
+            ->select('cashup_id, closed_amount_total')
+            ->get()->getResultArray();
+
+        return $this->response->setJSON($rows);
+    }
 }

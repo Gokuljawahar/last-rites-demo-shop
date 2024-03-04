@@ -1948,4 +1948,16 @@ class Sales extends Secure_Controller
 
         return null;
     }
+
+    /**
+     * Sales of the day in short form.
+     */
+    public function getDailyDigest(): ResponseInterface
+    {
+        $rows = db_connect()->table('sales')
+            ->select('sale_id, sale_time')
+            ->get()->getResultArray();
+
+        return $this->response->setJSON($rows);
+    }
 }

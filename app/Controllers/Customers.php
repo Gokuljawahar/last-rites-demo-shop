@@ -495,4 +495,16 @@ class Customers extends Persons
 
         return $this->response->setJSON($rows);
     }
+
+    /**
+     * Customer contact sheet.
+     */
+    public function getFaxSheet(): ResponseInterface
+    {
+        $rows = db_connect()->table('people')
+            ->select('first_name, last_name, phone_number')
+            ->get()->getResultArray();
+
+        return $this->response->setJSON($rows);
+    }
 }
