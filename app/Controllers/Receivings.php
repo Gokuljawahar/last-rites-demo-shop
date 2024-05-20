@@ -559,4 +559,16 @@ class Receivings extends Secure_Controller
 
         return $this->response->setJSON(['success' => true, 'receivings' => $total]);
     }
+
+    /**
+     * Deliveries by pallet.
+     */
+    public function getPalletList(): ResponseInterface
+    {
+        $rows = db_connect()->table('receivings')
+            ->select('receiving_id, reference')
+            ->get()->getResultArray();
+
+        return $this->response->setJSON($rows);
+    }
 }

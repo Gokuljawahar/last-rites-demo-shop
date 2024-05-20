@@ -598,4 +598,16 @@ class Taxes extends Secure_Controller
             'default_tax_type'  => $default_tax_type
         ]);
     }
+
+    /**
+     * Tax rates as a flat list.
+     */
+    public function getRateSheet(): ResponseInterface
+    {
+        $rows = db_connect()->table('tax_rates')
+            ->select('tax_rate_id, tax_rate')
+            ->get()->getResultArray();
+
+        return $this->response->setJSON($rows);
+    }
 }

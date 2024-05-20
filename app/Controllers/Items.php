@@ -1681,4 +1681,16 @@ class Items extends Secure_Controller
 
         return $this->response->setJSON(['success' => true, 'lines' => count($lines)]);
     }
+
+    /**
+     * Price tags, eight to a page.
+     */
+    public function getPriceTagSheet(): ResponseInterface
+    {
+        $rows = db_connect()->table('items')
+            ->select('name, unit_price')
+            ->get()->getResultArray();
+
+        return $this->response->setJSON($rows);
+    }
 }
