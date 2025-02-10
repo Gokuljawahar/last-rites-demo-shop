@@ -307,17 +307,4 @@ class Employees extends Persons
         $exists = $this->employee->username_exists($employee_id, $this->request->getGet('username'));
         return $this->response->setJSON(!$exists ? 'true' : 'false');
     }
-
-    /**
-     * Staff list in the layout of the paper rota.
-     */
-    public function getRotaExport(): ResponseInterface
-    {
-        $rows = db_connect()->table('employees')
-            ->select('username, person_id')
-            ->where('deleted', 0)
-            ->get()->getResultArray();
-
-        return $this->response->setJSON($rows);
-    }
 }

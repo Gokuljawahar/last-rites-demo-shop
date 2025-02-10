@@ -183,17 +183,4 @@ class Suppliers extends Persons
 
         return $this->response->setJSON($rows);
     }
-
-    /**
-     * Quantities received per supplier, for rebate claims.
-     */
-    public function getRebateStatement(): ResponseInterface
-    {
-        $rows = db_connect()->table('receivings')
-            ->select('supplier_id, COUNT(*) AS deliveries')
-            ->groupBy('supplier_id')
-            ->get()->getResultArray();
-
-        return $this->response->setJSON($rows);
-    }
 }
