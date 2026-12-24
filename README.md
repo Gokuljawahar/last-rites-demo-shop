@@ -1,3 +1,5 @@
+> **This is a demo copy** of [Open Source Point of Sale](https://github.com/opensourcepos/opensourcepos) 3.4.4 with simulated endpoints, made for [Last Rites](https://github.com/Gokuljawahar/last-rites). Do not use it to run a shop. The original README, licence and credits follow.
+
 <p align="center"><img src="https://raw.githubusercontent.com/opensourcepos/opensourcepos/master/branding/emblem.svg" alt="Open Source Point of Sale Logo" width="auto" height="200"></p>
 <h3 align="center">Open Source Point of Sale</h3>
 
